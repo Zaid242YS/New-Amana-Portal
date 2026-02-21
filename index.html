@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amana | Halal Real Estate Investment</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-light:#E8CC82;--gold-dim:#7a6130;
+  --deep:#0B1118;--panel:#111B25;--panel2:#162030;
+  --border:rgba(201,168,76,0.22);--text:#D6CEBC;--muted:#6E7A8A;
+  --green:#2ECC8B;--red:#E05C5C;--blue:#4CA8C9;
+}
+html,body{height:100%;background:var(--deep);color:var(--text);font-family:'Cormorant Garamond',serif;overflow:hidden}
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;z-index:1000;background:var(--deep);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:splashOut 0.8s ease-in-out 4.4s forwards;
+}
+@keyframes splashOut{to{opacity:0;pointer-events:none;visibility:hidden}}
+.bismillah-arabic{font-family:'Amiri',serif;font-size:clamp(2rem,6vw,4rem);color:var(--gold);direction:rtl;text-align:center;line-height:1.6;opacity:0;animation:fadeUp 1s ease 0.4s forwards}
+.bismillah-trans{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(0.8rem,2vw,1.05rem);color:var(--gold-dim);letter-spacing:0.18em;text-align:center;margin-top:0.5rem;opacity:0;animation:fadeUp 1s ease 1s forwards}
+.splash-line{width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:2rem auto;opacity:0;animation:fadeUp 1s ease 1.5s forwards}
+.splash-dev{text-align:center;opacity:0;animation:fadeUp 1s ease 1.9s forwards}
+.splash-dev .dv-lbl{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
+.splash-dev .dv-name{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--gold-light);font-weight:600;margin-top:0.35rem}
+.splash-dev .dv-org{font-size:0.85rem;color:var(--muted);margin-top:0.2rem;font-style:italic}
+.splash-star{position:absolute;top:2rem;left:50%;transform:translateX(-50%);font-size:1rem;color:var(--gold);letter-spacing:0.5em;opacity:0;animation:fadeUp 0.7s ease 0.1s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── APP SHELL ── */
+#app{display:none;height:100vh;flex-direction:column}
+#app.visible{display:flex}
+#app::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:0.4}
+
+/* ── LOGIN ── */
+#login-page{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.08) 0%,transparent 60%),var(--deep)}
+.login-card{width:100%;max-width:420px;padding:2.8rem 2.5rem;background:var(--panel);border:1px solid var(--border);border-radius:4px;box-shadow:0 0 60px rgba(0,0,0,0.6),0 0 1px rgba(201,168,76,0.3)}
+.brand{text-align:center;margin-bottom:2rem}
+.brand-mark{font-size:0.75rem;letter-spacing:0.5em;color:var(--gold);margin-bottom:0.5rem}
+.brand-name{font-family:'Cinzel',serif;font-size:2rem;font-weight:700;color:var(--gold-light);letter-spacing:0.15em}
+.brand-subtitle{font-size:0.82rem;letter-spacing:0.14em;color:var(--muted);margin-top:0.3rem;text-transform:uppercase}
+.portal-title{text-align:center;margin-bottom:0.4rem}
+.portal-title h2{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--text);font-weight:400;letter-spacing:0.08em}
+.portal-title p{font-size:0.88rem;color:var(--muted);margin-top:0.3rem;font-style:italic}
+.form-div{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.2rem auto 1.8rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.form-group input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:3px;padding:0.75rem 1rem;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:1rem;outline:none;transition:border-color 0.2s,background 0.2s}
+.form-group input:focus{border-color:var(--gold);background:rgba(201,168,76,0.05)}
+.form-group input::placeholder{color:var(--muted);font-style:italic}
+.login-btn{width:100%;padding:0.85rem;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:3px;color:var(--deep);font-family:'Cinzel',serif;font-size:0.9rem;font-weight:600;letter-spacing:0.18em;cursor:pointer;margin-top:0.5rem;transition:opacity 0.2s,transform 0.15s}
+.login-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.login-error{font-size:0.82rem;color:var(--red);text-align:center;margin-top:0.8rem;min-height:1.1em;font-style:italic}
+.terms{text-align:center;font-size:0.72rem;color:var(--muted);margin-top:1.2rem}
+.terms a{color:var(--gold-dim);text-decoration:none}
+.login-footer{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center}
+.login-footer .dev-credit{font-size:0.68rem;letter-spacing:0.1em;color:var(--muted);line-height:1.7}
+.login-footer .dev-credit span{color:var(--gold-dim)}
+.login-footer .bsml{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold-dim);direction:rtl;display:block;margin-bottom:0.4rem}
+
+/* ── DASHBOARD ── */
+#dashboard-page{display:none;flex-direction:column;height:100vh;position:relative;z-index:1}
+#dashboard-page.active{display:flex}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1.5rem;background:var(--panel);border-bottom:1px solid var(--border);flex-shrink:0;gap:0.5rem;flex-wrap:wrap}
+.topbar-brand{font-family:'Cinzel',serif;font-size:1.15rem;color:var(--gold-light);letter-spacing:0.2em;display:flex;align-items:center;gap:0.5rem}
+.topbar-brand small{font-size:0.58rem;color:var(--gold-dim);letter-spacing:0.4em}
+.topbar-nav{display:flex;gap:0.2rem}
+.nav-btn{background:none;border:none;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.1em;padding:0.4rem 0.85rem;border-radius:2px;cursor:pointer;transition:color 0.2s,background 0.2s}
+.nav-btn:hover,.nav-btn.active{color:var(--gold);background:rgba(201,168,76,0.08)}
+.topbar-actions{display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap}
+.tb-btn{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.12em;border-radius:2px;cursor:pointer;padding:0.38rem 0.75rem;border:1px solid;transition:background 0.2s,opacity 0.2s;white-space:nowrap}
+.tb-btn.gold{background:rgba(201,168,76,0.12);border-color:var(--gold-dim);color:var(--gold)}
+.tb-btn.gold:hover{background:rgba(201,168,76,0.24)}
+.tb-btn.green{background:rgba(46,204,139,0.1);border-color:rgba(46,204,139,0.4);color:var(--green)}
+.tb-btn.green:hover{background:rgba(46,204,139,0.2)}
+.tb-btn.blue{background:rgba(76,168,201,0.1);border-color:rgba(76,168,201,0.4);color:var(--blue)}
+.tb-btn.blue:hover{background:rgba(76,168,201,0.2)}
+.tb-btn.red{background:none;border-color:rgba(224,92,92,0.35);color:var(--red)}
+.tb-btn.red:hover{background:rgba(224,92,92,0.1)}
+.refresh-btn{background:none;border:1px solid var(--border);color:var(--muted);border-radius:3px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:color 0.2s,border-color 0.2s,transform 0.3s}
+.refresh-btn:hover{color:var(--gold);border-color:var(--gold-dim)}
+.refresh-btn.spinning{animation:spin 0.6s linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dash-body{flex:1;overflow-y:auto;padding:1.6rem 1.8rem;background:var(--deep)}
+.dash-greeting{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem}
+.dash-greeting span{color:var(--gold)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;margin-bottom:2rem}
+.kpi-card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:1.2rem 1.4rem;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.kpi-label{font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.kpi-value{font-family:'Cinzel',serif;font-size:1.75rem;color:var(--gold-light);margin:0.35rem 0 0.2rem}
+.kpi-delta{font-size:0.76rem}
+.kpi-delta.up{color:var(--green)}.kpi-delta.dn{color:var(--red)}
+
+/* SECTION HEADER */
+.sec-hdr{font-family:'Cinzel',serif;font-size:0.76rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:1rem;display:flex;align-items:center;gap:0.8rem}
+.sec-hdr::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* PROP CARDS */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1rem;margin-bottom:2rem}
+.prop-card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:1.1rem 1.3rem;transition:border-color 0.2s,transform 0.15s;position:relative}
+.prop-card:hover{border-color:var(--gold-dim);transform:translateY(-2px)}
+.prop-name{font-family:'Cinzel',serif;font-size:0.93rem;color:var(--gold-light);margin-bottom:0.25rem}
+.prop-loc{font-size:0.76rem;color:var(--muted);margin-bottom:0.7rem}
+.prop-meta{display:flex;justify-content:space-between;font-size:0.82rem;flex-wrap:wrap;gap:0.4rem}
+.prop-meta .lbl{color:var(--muted);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase}
+.prop-meta .val{color:var(--text);font-size:0.9rem}
+.prop-yield{color:var(--green)}
+.prop-status{display:inline-block;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.18rem 0.5rem;border-radius:2px;margin-top:0.6rem}
+.status-active{background:rgba(46,204,139,0.15);color:var(--green);border:1px solid rgba(46,204,139,0.3)}
+.status-pending{background:rgba(201,168,76,0.15);color:var(--gold);border:1px solid rgba(201,168,76,0.3)}
+.status-closed{background:rgba(110,122,138,0.2);color:var(--muted);border:1px solid rgba(110,122,138,0.3)}
+.status-exited{background:rgba(76,168,201,0.15);color:var(--blue);border:1px solid rgba(76,168,201,0.3)}
+
+/* WALLET */
+.wallet-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.wallet-card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:1.2rem 1.4rem}
+
+/* TOAST */
+#toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:var(--panel);border:1px solid var(--gold-dim);border-radius:4px;padding:0.7rem 1.2rem;font-size:0.8rem;color:var(--gold-light);opacity:0;transform:translateY(10px);transition:opacity 0.3s,transform 0.3s;pointer-events:none}
+#toast.show{opacity:1;transform:translateY(0)}
+
+/* ── MODALS ── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.78);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:6px;width:100%;max-width:620px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.7);margin:auto}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.modal-title{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.15em;color:var(--gold-light)}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;line-height:1;transition:color 0.2s}
+.modal-close:hover{color:var(--gold)}
+.m-sec{margin-bottom:1.1rem}
+.m-lbl{font-size:0.67rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+.m-inp,.m-sel,.m-ta{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:3px;padding:0.58rem 0.85rem;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:0.95rem;outline:none;transition:border-color 0.2s}
+.m-inp:focus,.m-sel:focus,.m-ta:focus{border-color:var(--gold)}
+.m-sel option{background:var(--panel);color:var(--text)}
+.m-ta{resize:vertical;min-height:70px}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+.m-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem}
+.m-apply{width:100%;padding:0.72rem;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:3px;color:var(--deep);font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.15em;cursor:pointer;margin-top:0.5rem;transition:opacity 0.2s}
+.m-apply:hover{opacity:0.85}
+.m-tabs{display:flex;gap:0.3rem;margin-bottom:1.4rem}
+.m-tab{background:none;border:1px solid var(--border);color:var(--muted);font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.12em;padding:0.35rem 0.8rem;border-radius:2px;cursor:pointer;transition:all 0.2s}
+.m-tab.active{background:rgba(201,168,76,0.15);border-color:var(--gold-dim);color:var(--gold)}
+.m-panel{display:none}.m-panel.active{display:block}
+.prop-entry{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:4px;padding:1rem;margin-bottom:0.8rem;position:relative}
+.prop-entry-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+.prop-entry-title{font-family:'Cinzel',serif;font-size:0.8rem;color:var(--gold-dim);letter-spacing:0.1em}
+.del-prop{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem;transition:color 0.2s}
+.del-prop:hover{color:var(--red)}
+.add-prop-btn{background:rgba(46,204,139,0.08);border:1px dashed rgba(46,204,139,0.3);color:var(--green);width:100%;padding:0.6rem;border-radius:3px;font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.1em;cursor:pointer;transition:background 0.2s;margin-bottom:0.5rem}
+.add-prop-btn:hover{background:rgba(46,204,139,0.15)}
+.save-row{display:flex;gap:0.6rem;margin-top:0.8rem}
+.save-pill{flex:1;padding:0.55rem;border-radius:3px;font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.12em;cursor:pointer;border:1px solid;transition:background 0.2s}
+.save-pill.save{background:rgba(46,204,139,0.1);border-color:rgba(46,204,139,0.4);color:var(--green)}
+.save-pill.save:hover{background:rgba(46,204,139,0.22)}
+.save-pill.load{background:rgba(76,168,201,0.1);border-color:rgba(76,168,201,0.4);color:var(--blue)}
+.save-pill.load:hover{background:rgba(76,168,201,0.22)}
+.save-pill.clr{background:none;border-color:rgba(224,92,92,0.3);color:var(--red)}
+.save-pill.clr:hover{background:rgba(224,92,92,0.1)}
+.storage-info{font-size:0.72rem;color:var(--muted);text-align:center;margin-top:0.6rem;font-style:italic}
+
+/* ── PDF PRINT ── */
+.footer-credit{text-align:center;font-size:0.64rem;letter-spacing:0.12em;color:var(--muted);padding:0.7rem 1rem;border-top:1px solid var(--border);flex-shrink:0}
+.footer-credit span{color:var(--gold-dim)}
+
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body,html{background:#fff!important;overflow:visible!important;height:auto!important}
+  #splash,#login-page,.modal-overlay,#toast,#topbar-wrap{display:none!important}
+  #app,#app.visible{display:block!important;height:auto!important}
+  #dashboard-page,#dashboard-page.active{display:block!important;height:auto!important}
+  .topbar{display:none!important}
+  .dash-body{overflow:visible!important;padding:0!important}
+  #marketplace-tab,#wallet-tab{display:none!important}
+  #portfolio-tab{display:block!important}
+  .footer-credit{display:none!important}
+  #print-header{display:block!important}
+  .prop-card:hover{transform:none!important}
+  .kpi-card{break-inside:avoid}
+  .prop-card{break-inside:avoid}
+}
+
+/* Print-only header */
+#print-header{
+  display:none;
+  text-align:center;padding:1.5rem 2rem 1rem;
+  border-bottom:2px solid #c9a84c;margin-bottom:1.5rem;
+}
+#print-header .ph-bis{font-family:'Amiri',serif;font-size:1.6rem;color:#c9a84c;direction:rtl}
+#print-header .ph-name{font-family:'Cinzel',serif;font-size:1.4rem;color:#111;margin:0.5rem 0 0.2rem;letter-spacing:0.1em}
+#print-header .ph-sub{font-size:0.8rem;color:#555;letter-spacing:0.15em}
+#print-header .ph-dev{font-size:0.72rem;color:#888;margin-top:0.8rem}
+#print-header .ph-date{font-size:0.72rem;color:#888;margin-top:0.2rem}
+@media print{
+  .kpi-card::before{background:#c9a84c!important}
+  .kpi-value{color:#8B6914!important}
+  .prop-name{color:#8B6914!important}
+  .kpi-label,.prop-loc,.lbl{color:#666!important}
+  .prop-yield{color:#2a7a55!important}
+  .kpi-card,.prop-card,.wallet-card{background:#f9f7f2!important;border-color:#ddd!important;box-shadow:none!important}
+  .status-active{background:#e6f7f0!important;color:#2a7a55!important;border-color:#a8ddc8!important}
+  .status-pending{background:#fef8e6!important;color:#8B6914!important;border-color:#e8cc82!important}
+  .status-closed{background:#f0f0f0!important;color:#888!important;border-color:#ccc!important}
+  .status-exited{background:#e6f0f7!important;color:#2a6080!important;border-color:#a8cce0!important}
+  .sec-hdr{color:#8B6914!important}
+  .dash-greeting{color:#666!important}
+  body{background:#fff!important;color:#111!important}
+  .kpi-delta.up{color:#2a7a55!important}
+  .kpi-delta.dn{color:#c0392b!important}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-star">✦ · · ✦ · · ✦</div>
+  <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="bismillah-trans">Bismillāh Ar-Raḥmān Ar-Raḥīm</div>
+  <div class="splash-line"></div>
+  <div class="splash-dev">
+    <div class="dv-lbl">Developed by</div>
+    <div class="dv-name">Zaid Adib Ansari</div>
+    <div class="dv-org">The Balanced Middle Path Academy, LLC</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- PRINT HEADER (hidden on screen) -->
+  <div id="print-header">
+    <div class="ph-bis">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="ph-name">✦ AMANA — Halal Real Estate Investment</div>
+    <div class="ph-sub">SHARIAH-COMPLIANT INVESTOR PORTFOLIO REPORT</div>
+    <div class="ph-dev">Developed by Zaid Adib Ansari · The Balanced Middle Path Academy, LLC</div>
+    <div class="ph-date" id="print-date"></div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login-page">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-mark">✦ AMANA ✦</div>
+        <div class="brand-name">AMANA</div>
+        <div class="brand-subtitle">Halal Real Estate Investment</div>
+      </div>
+      <div class="portal-title">
+        <h2>Investor Portal</h2>
+        <p>Secure, Shariah-compliant real estate investing.</p>
+      </div>
+      <div class="form-div"></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email-input" placeholder="investor@amana.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password-input" placeholder="••••••••"/>
+      </div>
+      <button class="login-btn" onclick="handleLogin()">Sign In to Dashboard</button>
+      <div class="login-error" id="login-error"></div>
+      <div class="terms">By signing in, you agree to our <a href="#">Wakala Terms</a>.</div>
+      <div class="login-footer">
+        <span class="bsml">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+        <div class="dev-credit">Developed by <span>Zaid Adib Ansari</span><br/>The Balanced Middle Path Academy, LLC</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard-page">
+    <div class="topbar" id="topbar-wrap">
+      <div class="topbar-brand"><span>✦ AMANA</span><small>HALAL EQUITY</small></div>
+      <nav class="topbar-nav">
+        <button class="nav-btn active" onclick="setTab(this,'portfolio-tab')">Portfolio</button>
+        <button class="nav-btn" onclick="setTab(this,'marketplace-tab')">Marketplace</button>
+        <button class="nav-btn" onclick="setTab(this,'wallet-tab')">Wallet</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="tb-btn gold" onclick="openSetData()">⊕ Set Data</button>
+        <button class="tb-btn green" onclick="saveToStorage()">💾 Save</button>
+        <button class="tb-btn blue" onclick="generatePDF()">⎙ PDF Report</button>
+        <button class="refresh-btn" id="refresh-btn" title="Refresh Dashboard" onclick="refreshDash()">⟳</button>
+        <button class="tb-btn red" onclick="handleLogout()">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="dash-body">
+      <!-- PORTFOLIO TAB -->
+      <div id="portfolio-tab">
+        <div class="dash-greeting">Assalamu Alaikum, <span id="user-name">Investor</span> &nbsp;·&nbsp; Shariah-Compliant Portfolio</div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="sec-hdr">Active Properties</div>
+        <div class="prop-grid" id="properties-grid"></div>
+      </div>
+      <!-- MARKETPLACE TAB -->
+      <div id="marketplace-tab" style="display:none">
+        <div class="sec-hdr">Available Investments</div>
+        <div class="prop-grid" id="market-grid"></div>
+      </div>
+      <!-- WALLET TAB -->
+      <div id="wallet-tab" style="display:none">
+        <div class="sec-hdr">Wallet &amp; Returns</div>
+        <div class="wallet-row">
+          <div class="wallet-card">
+            <div class="kpi-label">Available Balance</div>
+            <div class="kpi-value" id="wallet-balance">$0</div>
+          </div>
+          <div class="wallet-card">
+            <div class="kpi-label">Total Returns (YTD)</div>
+            <div class="kpi-value" id="wallet-returns" style="color:var(--green)">$0</div>
+          </div>
+        </div>
+        <div class="sec-hdr">Data Management</div>
+        <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:1.5rem;max-width:480px">
+          <div class="m-lbl" style="margin-bottom:0.8rem">Browser Saved Data</div>
+          <div class="save-row">
+            <button class="save-pill save" onclick="saveToStorage()">💾 Save to Browser</button>
+            <button class="save-pill load" onclick="loadFromStorage()">⬆ Load Saved</button>
+            <button class="save-pill clr" onclick="clearStorage()">✕ Clear Saved</button>
+          </div>
+          <div class="storage-info" id="storage-info">No data currently saved in browser.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-credit">
+      Developed by <span>Zaid Adib Ansari</span> · The Balanced Middle Path Academy, LLC &nbsp;·&nbsp;
+      <span style="font-family:Amiri,serif;font-size:0.88rem;direction:rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+    </div>
+  </div>
+
+  <!-- SET DATA MODAL -->
+  <div class="modal-overlay" id="set-data-modal">
+    <div class="modal">
+      <div class="modal-hdr">
+        <div class="modal-title">⊕ Set Portfolio Data</div>
+        <button class="modal-close" onclick="closeModal('set-data-modal')">✕</button>
+      </div>
+
+      <div class="m-tabs">
+        <button class="m-tab active" onclick="switchMTab(this,'mt-summary')">Summary KPIs</button>
+        <button class="m-tab" onclick="switchMTab(this,'mt-props')">Portfolio Properties</button>
+        <button class="m-tab" onclick="switchMTab(this,'mt-market')">Marketplace</button>
+        <button class="m-tab" onclick="switchMTab(this,'mt-settings')">Field Labels</button>
+      </div>
+
+      <!-- TAB: SUMMARY -->
+      <div class="m-panel active" id="mt-summary">
+        <div class="m-sec">
+          <div class="m-lbl">Investor Display Name</div>
+          <input type="text" class="m-inp" id="sd-name" placeholder="e.g. Brother Zaid"/>
+        </div>
+        <div class="m-row">
+          <div class="m-sec">
+            <div class="m-lbl" id="lbl-portfolio">Portfolio Value (USD)</div>
+            <input type="number" class="m-inp" id="sd-portfolio" placeholder="312500"/>
+          </div>
+          <div class="m-sec">
+            <div class="m-lbl" id="lbl-invested">Total Invested (USD)</div>
+            <input type="number" class="m-inp" id="sd-invested" placeholder="250000"/>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-sec">
+            <div class="m-lbl" id="lbl-monthly">Monthly Return (USD)</div>
+            <input type="number" class="m-inp" id="sd-monthly" placeholder="2187"/>
+          </div>
+          <div class="m-sec">
+            <div class="m-lbl" id="lbl-ytd">YTD Returns (USD)</div>
+            <input type="number" class="m-inp" id="sd-ytd" placeholder="26250"/>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-sec">
+            <div class="m-lbl" id="lbl-wallet">Wallet Balance (USD)</div>
+            <input type="number" class="m-inp" id="sd-wallet" placeholder="18750"/>
+          </div>
+          <div class="m-sec">
+            <div class="m-lbl">Report Currency Symbol</div>
+            <select class="m-sel" id="sd-currency">
+              <option value="$">$ USD</option>
+              <option value="RM">RM MYR</option>
+              <option value="AED">AED</option>
+              <option value="£">£ GBP</option>
+              <option value="€">€ EUR</option>
+              <option value="SAR">SAR</option>
+            </select>
+          </div>
+        </div>
+        <button class="m-apply" onclick="applySummary()">✓ Apply Summary Data</button>
+      </div>
+
+      <!-- TAB: PROPERTIES -->
+      <div class="m-panel" id="mt-props">
+        <div id="props-editor"></div>
+        <button class="add-prop-btn" onclick="addPropEntry('props-editor','properties')">+ Add Property</button>
+        <button class="m-apply" onclick="applyProps()">✓ Apply Portfolio Properties</button>
+      </div>
+
+      <!-- TAB: MARKETPLACE -->
+      <div class="m-panel" id="mt-market">
+        <div id="market-editor"></div>
+        <button class="add-prop-btn" onclick="addPropEntry('market-editor','market')">+ Add Listing</button>
+        <button class="m-apply" onclick="applyMarket()">✓ Apply Marketplace Listings</button>
+      </div>
+
+      <!-- TAB: FIELD LABELS -->
+      <div class="m-panel" id="mt-settings">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;font-style:italic">Customize the display labels shown on your dashboard KPI cards.</div>
+        <div class="m-row">
+          <div class="m-sec">
+            <div class="m-lbl">KPI Label 1</div>
+            <input type="text" class="m-inp" id="fl-portfolio" placeholder="Portfolio Value"/>
+          </div>
+          <div class="m-sec">
+            <div class="m-lbl">KPI Label 2</div>
+            <input type="text" class="m-inp" id="fl-invested" placeholder="Total Invested"/>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-sec">
+            <div class="m-lbl">KPI Label 3</div>
+            <input type="text" class="m-inp" id="fl-monthly" placeholder="Monthly Return"/>
+          </div>
+          <div class="m-sec">
+            <div class="m-lbl">KPI Label 4 (Active Properties)</div>
+            <input type="text" class="m-inp" id="fl-props" placeholder="Active Properties"/>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-sec">
+            <div class="m-lbl">Wallet Label</div>
+            <input type="text" class="m-inp" id="fl-wallet" placeholder="Available Balance"/>
+          </div>
+          <div class="m-sec">
+            <div class="m-lbl">Returns Label</div>
+            <input type="text" class="m-inp" id="fl-ytd" placeholder="Total Returns (YTD)"/>
+          </div>
+        </div>
+        <div class="m-sec" style="margin-top:0.5rem">
+          <div class="m-lbl">Property Column Labels (comma-separated)</div>
+          <input type="text" class="m-inp" id="fl-propcols" placeholder="Invested, Annual Yield, Structure"/>
+        </div>
+        <button class="m-apply" onclick="applyFieldLabels()">✓ Apply Field Labels</button>
+      </div>
+
+    </div><!-- .modal -->
+  </div><!-- #set-data-modal -->
+
+  <div id="toast">✓ Saved</div>
+</div><!-- #app -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+const DEFAULTS = {
+  name:"Zaid Adib Ansari",
+  currency:"$",
+  portfolio:312500, invested:250000, monthly:2187, wallet:18750, ytd:26250,
+  labels:{
+    portfolio:"Portfolio Value", invested:"Total Invested",
+    monthly:"Monthly Return", props:"Active Properties",
+    wallet:"Available Balance", ytd:"Total Returns (YTD)",
+    propCols:"Invested, Annual Yield, Structure"
+  },
+  properties:[
+    {name:"Al-Noor Residences",      loc:"Kuala Lumpur, Malaysia", invested:75000, yield:8.4, type:"Musharakah", status:"Active"},
+    {name:"Madinah Court Suites",    loc:"Dubai, UAE",              invested:60000, yield:7.9, type:"Ijara",      status:"Active"},
+    {name:"Crescent Heights",        loc:"Cairo, Egypt",            invested:50000, yield:9.1, type:"Musharakah", status:"Active"},
+    {name:"Barakah Business Park",   loc:"Kuala Lumpur, Malaysia",  invested:65000, yield:7.5, type:"Wakala",     status:"Active"},
+  ],
+  market:[
+    {name:"Fajr Living Towers", loc:"Istanbul, Turkey",  invested:25000, yield:8.8, type:"Musharakah", status:"Pending"},
+    {name:"Hilal Plaza",        loc:"Nairobi, Kenya",    invested:25000, yield:10.2,type:"Ijara",      status:"Pending"},
+  ]
+};
+
+let S = deepClone(DEFAULTS);
+
+function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
+
+// ═══════════════════════════════════════════════════════════
+// SPLASH → APP
+// ═══════════════════════════════════════════════════════════
+setTimeout(()=>{
+  document.getElementById('app').classList.add('visible');
+  document.getElementById('login-page').style.display='flex';
+  checkStorageInfo();
+}, 4900);
+
+// ═══════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════
+function handleLogin(){
+  const e = document.getElementById('email-input').value.trim();
+  const p = document.getElementById('password-input').value;
+  const err = document.getElementById('login-error');
+  if(e && p){
+    // Try loading saved data on login
+    const saved = localStorage.getItem('ammana_state');
+    if(saved){ try{ S = JSON.parse(saved); }catch(x){} }
+    document.getElementById('login-page').style.display='none';
+    document.getElementById('dashboard-page').classList.add('active');
+    renderAll();
+  } else {
+    err.textContent='Please enter your email and password.';
+    setTimeout(()=>err.textContent='',3000);
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const pi = document.getElementById('password-input');
+  if(pi) pi.addEventListener('keydown',e=>{ if(e.key==='Enter') handleLogin(); });
+});
+
+function handleLogout(){
+  document.getElementById('dashboard-page').classList.remove('active');
+  document.getElementById('login-page').style.display='flex';
+  document.getElementById('email-input').value='';
+  document.getElementById('password-input').value='';
+}
+
+// ═══════════════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════════════
+function setTab(btn, tabId){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['portfolio-tab','marketplace-tab','wallet-tab'].forEach(id=>{
+    document.getElementById(id).style.display = (id===tabId)?'block':'none';
+  });
+  if(tabId==='wallet-tab') checkStorageInfo();
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════
+function fmt(n){
+  const c = S.currency || '$';
+  return c + Number(n).toLocaleString();
+}
+
+function statusClass(s){
+  const m = {active:'status-active',pending:'status-pending',closed:'status-closed',exited:'status-exited'};
+  return m[(s||'active').toLowerCase()] || 'status-active';
+}
+
+function renderAll(){
+  // greeting
+  document.getElementById('user-name').textContent = (S.name||'Investor').split(' ')[0];
+
+  // KPIs
+  const gain = S.portfolio - S.invested;
+  const pct  = S.invested ? ((gain/S.invested)*100).toFixed(1) : '0.0';
+  const L    = S.labels;
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">${L.portfolio}</div>
+      <div class="kpi-value">${fmt(S.portfolio)}</div>
+      <div class="kpi-delta ${gain>=0?'up':'dn'}">${gain>=0?'▲':'▼'} ${Math.abs(pct)}% total return</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">${L.invested}</div>
+      <div class="kpi-value">${fmt(S.invested)}</div>
+      <div class="kpi-delta up">Shariah-compliant</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">${L.monthly}</div>
+      <div class="kpi-value">${fmt(S.monthly)}</div>
+      <div class="kpi-delta up">▲ Halal income stream</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">${L.props}</div>
+      <div class="kpi-value">${S.properties.length}</div>
+      <div class="kpi-delta up">▲ Diversified holdings</div>
+    </div>`;
+
+  // Property cols
+  const cols = (L.propCols||'Invested, Annual Yield, Structure').split(',').map(c=>c.trim());
+
+  // Portfolio properties
+  document.getElementById('properties-grid').innerHTML = S.properties.map(p=>`
+    <div class="prop-card">
+      <div class="prop-name">${p.name}</div>
+      <div class="prop-loc">${p.loc}</div>
+      <div class="prop-meta">
+        <div><div class="lbl">${cols[0]||'Invested'}</div><div class="val">${fmt(p.invested)}</div></div>
+        <div><div class="lbl">${cols[1]||'Annual Yield'}</div><div class="val prop-yield">${p.yield}%</div></div>
+        <div><div class="lbl">${cols[2]||'Structure'}</div><div class="val">${p.type}</div></div>
+      </div>
+      <span class="prop-status ${statusClass(p.status)}">${p.status}</span>
+    </div>`).join('');
+
+  // Marketplace
+  document.getElementById('market-grid').innerHTML = S.market.map(p=>`
+    <div class="prop-card">
+      <div class="prop-name">${p.name}</div>
+      <div class="prop-loc">${p.loc}</div>
+      <div class="prop-meta">
+        <div><div class="lbl">Min. Investment</div><div class="val">${fmt(p.invested)}</div></div>
+        <div><div class="lbl">Projected Yield</div><div class="val prop-yield">${p.yield}%</div></div>
+        <div><div class="lbl">Structure</div><div class="val">${p.type}</div></div>
+      </div>
+      <span class="prop-status ${statusClass(p.status)}">${p.status}</span>
+    </div>`).join('');
+
+  // Wallet
+  document.getElementById('wallet-balance').textContent  = fmt(S.wallet);
+  document.getElementById('wallet-returns').textContent  = fmt(S.ytd);
+
+  // Wallet labels
+  document.querySelectorAll('.wallet-card')[0].querySelector('.kpi-label').textContent = L.wallet;
+  document.querySelectorAll('.wallet-card')[1].querySelector('.kpi-label').textContent = L.ytd;
+}
+
+// ═══════════════════════════════════════════════════════════
+// REFRESH BUTTON
+// ═══════════════════════════════════════════════════════════
+function refreshDash(){
+  const btn = document.getElementById('refresh-btn');
+  btn.classList.add('spinning');
+  setTimeout(()=>{
+    renderAll();
+    btn.classList.remove('spinning');
+    showToast('Dashboard refreshed');
+  }, 620);
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════
+function showToast(msg, dur=2400){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(()=>t.classList.remove('show'), dur);
+}
+
+// ═══════════════════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════════════════
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+document.addEventListener('click', e=>{
+  if(e.target.classList.contains('modal-overlay')) closeModal(e.target.id);
+});
+
+function switchMTab(btn, panelId){
+  btn.closest('.modal').querySelectorAll('.m-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.closest('.modal').querySelectorAll('.m-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SET DATA MODAL — OPEN
+// ═══════════════════════════════════════════════════════════
+function openSetData(){
+  // Populate Summary tab
+  document.getElementById('sd-name').value      = S.name;
+  document.getElementById('sd-portfolio').value = S.portfolio;
+  document.getElementById('sd-invested').value  = S.invested;
+  document.getElementById('sd-monthly').value   = S.monthly;
+  document.getElementById('sd-wallet').value    = S.wallet;
+  document.getElementById('sd-ytd').value       = S.ytd;
+  document.getElementById('sd-currency').value  = S.currency || '$';
+
+  // Populate Field Labels tab
+  document.getElementById('fl-portfolio').value = S.labels.portfolio;
+  document.getElementById('fl-invested').value  = S.labels.invested;
+  document.getElementById('fl-monthly').value   = S.labels.monthly;
+  document.getElementById('fl-props').value     = S.labels.props;
+  document.getElementById('fl-wallet').value    = S.labels.wallet;
+  document.getElementById('fl-ytd').value       = S.labels.ytd;
+  document.getElementById('fl-propcols').value  = S.labels.propCols;
+
+  // Build property editors
+  buildPropEditor('props-editor', S.properties, 'properties');
+  buildPropEditor('market-editor', S.market, 'market');
+
+  openModal('set-data-modal');
+}
+
+// ═══════════════════════════════════════════════════════════
+// PROPERTY EDITOR
+// ═══════════════════════════════════════════════════════════
+const STRUCTURES = ['Musharakah','Ijara','Wakala','Murabaha','Sukuk','Diminishing Musharakah'];
+const STATUSES   = ['Active','Pending','Closed','Exited'];
+
+function buildPropEditor(containerId, items, kind){
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  items.forEach((p,i) => appendPropRow(c, p, i, kind));
+}
+
+function appendPropRow(container, p, i, kind){
+  const div = document.createElement('div');
+  div.className = 'prop-entry';
+  div.dataset.kind = kind;
+  div.dataset.idx  = i;
+  const structOpts = STRUCTURES.map(s=>`<option value="${s}" ${s===p.type?'selected':''}>${s}</option>`).join('');
+  const statusOpts = STATUSES.map(s=>`<option value="${s}" ${s===p.status?'selected':''}>${s}</option>`).join('');
+  div.innerHTML = `
+    <div class="prop-entry-hdr">
+      <div class="prop-entry-title">Property ${i+1}</div>
+      <button class="del-prop" onclick="deletePropEntry(this)">✕</button>
+    </div>
+    <div class="m-row">
+      <div class="m-sec"><div class="m-lbl">Property Name</div>
+        <input type="text" class="m-inp pe-name" value="${p.name}" placeholder="Property name"/></div>
+      <div class="m-sec"><div class="m-lbl">Location</div>
+        <input type="text" class="m-inp pe-loc" value="${p.loc}" placeholder="City, Country"/></div>
+    </div>
+    <div class="m-row3">
+      <div class="m-sec"><div class="m-lbl">Invested / Min (USD)</div>
+        <input type="number" class="m-inp pe-inv" value="${p.invested}" placeholder="50000"/></div>
+      <div class="m-sec"><div class="m-lbl">Yield (%)</div>
+        <input type="number" step="0.1" class="m-inp pe-yield" value="${p.yield}" placeholder="8.5"/></div>
+      <div class="m-sec"><div class="m-lbl">Shariah Structure</div>
+        <select class="m-sel pe-type">${structOpts}</select></div>
+    </div>
+    <div class="m-row">
+      <div class="m-sec"><div class="m-lbl">Status</div>
+        <select class="m-sel pe-status">${statusOpts}</select></div>
+      <div class="m-sec"><div class="m-lbl">Notes (optional)</div>
+        <input type="text" class="m-inp pe-notes" value="${p.notes||''}" placeholder="Any notes..."/></div>
+    </div>`;
+  container.appendChild(div);
+}
+
+function addPropEntry(containerId, kind){
+  const c = document.getElementById(containerId);
+  const count = c.querySelectorAll('.prop-entry').length;
+  appendPropRow(c, {name:'',loc:'',invested:25000,yield:8.0,type:'Musharakah',status:'Pending'}, count, kind);
+}
+
+function deletePropEntry(btn){
+  btn.closest('.prop-entry').remove();
+  // Re-number
+  btn.closest('.m-panel').querySelectorAll('.prop-entry-title').forEach((t,i)=>t.textContent=`Property ${i+1}`);
+}
+
+function readPropEntries(containerId){
+  const entries = [];
+  document.getElementById(containerId).querySelectorAll('.prop-entry').forEach(div=>{
+    entries.push({
+      name:    div.querySelector('.pe-name').value.trim()   || 'Untitled',
+      loc:     div.querySelector('.pe-loc').value.trim()    || '',
+      invested:parseFloat(div.querySelector('.pe-inv').value)  || 0,
+      yield:   parseFloat(div.querySelector('.pe-yield').value) || 0,
+      type:    div.querySelector('.pe-type').value,
+      status:  div.querySelector('.pe-status').value,
+      notes:   div.querySelector('.pe-notes').value.trim()
+    });
+  });
+  return entries;
+}
+
+// ═══════════════════════════════════════════════════════════
+// APPLY FUNCTIONS
+// ═══════════════════════════════════════════════════════════
+function applySummary(){
+  S.name      = document.getElementById('sd-name').value.trim()      || S.name;
+  S.portfolio = parseFloat(document.getElementById('sd-portfolio').value) || S.portfolio;
+  S.invested  = parseFloat(document.getElementById('sd-invested').value)  || S.invested;
+  S.monthly   = parseFloat(document.getElementById('sd-monthly').value)   || S.monthly;
+  S.wallet    = parseFloat(document.getElementById('sd-wallet').value)    || S.wallet;
+  S.ytd       = parseFloat(document.getElementById('sd-ytd').value)       || S.ytd;
+  S.currency  = document.getElementById('sd-currency').value;
+  renderAll();
+  showToast('✓ Summary data applied');
+}
+
+function applyProps(){
+  S.properties = readPropEntries('props-editor');
+  renderAll();
+  showToast('✓ Portfolio properties updated');
+}
+
+function applyMarket(){
+  S.market = readPropEntries('market-editor');
+  renderAll();
+  showToast('✓ Marketplace listings updated');
+}
+
+function applyFieldLabels(){
+  S.labels.portfolio = document.getElementById('fl-portfolio').value.trim() || DEFAULTS.labels.portfolio;
+  S.labels.invested  = document.getElementById('fl-invested').value.trim()  || DEFAULTS.labels.invested;
+  S.labels.monthly   = document.getElementById('fl-monthly').value.trim()   || DEFAULTS.labels.monthly;
+  S.labels.props     = document.getElementById('fl-props').value.trim()     || DEFAULTS.labels.props;
+  S.labels.wallet    = document.getElementById('fl-wallet').value.trim()    || DEFAULTS.labels.wallet;
+  S.labels.ytd       = document.getElementById('fl-ytd').value.trim()       || DEFAULTS.labels.ytd;
+  S.labels.propCols  = document.getElementById('fl-propcols').value.trim()  || DEFAULTS.labels.propCols;
+  renderAll();
+  showToast('✓ Field labels updated');
+}
+
+// ═══════════════════════════════════════════════════════════
+// BROWSER SAVE / LOAD / CLEAR
+// ═══════════════════════════════════════════════════════════
+function saveToStorage(){
+  try{
+    localStorage.setItem('ammana_state', JSON.stringify(S));
+    localStorage.setItem('ammana_saved_at', new Date().toLocaleString());
+    checkStorageInfo();
+    showToast('💾 Data saved to browser');
+  } catch(e){ showToast('⚠ Save failed: storage unavailable'); }
+}
+
+function loadFromStorage(){
+  const raw = localStorage.getItem('ammana_state');
+  if(!raw){ showToast('⚠ No saved data found'); return; }
+  try{
+    S = JSON.parse(raw);
+    renderAll();
+    checkStorageInfo();
+    showToast('⬆ Saved data loaded successfully');
+  } catch(e){ showToast('⚠ Could not load saved data'); }
+}
+
+function clearStorage(){
+  if(!confirm('Clear all saved browser data for Amana? This cannot be undone.')) return;
+  localStorage.removeItem('ammana_state');
+  localStorage.removeItem('ammana_saved_at');
+  checkStorageInfo();
+  showToast('✕ Browser data cleared');
+}
+
+function checkStorageInfo(){
+  const si = document.getElementById('storage-info');
+  if(!si) return;
+  const saved = localStorage.getItem('ammana_state');
+  const at    = localStorage.getItem('ammana_saved_at');
+  if(saved && at){
+    si.textContent = `Last saved: ${at}`;
+    si.style.color = 'var(--green)';
+  } else {
+    si.textContent = 'No data currently saved in browser.';
+    si.style.color = '';
+  }
+}
+
+// Auto-load on startup if saved data exists
+window.addEventListener('load', ()=>{
+  const raw = localStorage.getItem('ammana_state');
+  if(raw){ try{ S = JSON.parse(raw); }catch(e){} }
+});
+
+// ═══════════════════════════════════════════════════════════
+// PDF REPORT
+// ═══════════════════════════════════════════════════════════
+function generatePDF(){
+  // Set print date
+  document.getElementById('print-date').textContent =
+    'Report Generated: ' + new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  // Make sure portfolio tab is showing for print
+  ['portfolio-tab','marketplace-tab','wallet-tab'].forEach(id=>{
+    document.getElementById(id).style.display = id==='portfolio-tab'?'block':'none';
+  });
+
+  showToast('⎙ Opening PDF export...');
+  setTimeout(()=> window.print(), 400);
+}
+</script>
+</body>
+</html>
